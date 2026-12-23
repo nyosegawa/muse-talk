@@ -131,7 +131,7 @@ class Koneko(Engine):
 
     def command(self) -> list[str]:
         return [sys.executable, str(self.program), "--assets", str(self.home / "data"), "--threads", "2",
-                "--port", str(self.port), "--add-voice", f"character={self.voice_file}"]
+                "--steps", "2", "--port", str(self.port), "--add-voice", f"character={self.voice_file}"]
 
     @classmethod
     def ready(cls) -> bool:

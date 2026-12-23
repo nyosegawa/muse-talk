@@ -63,7 +63,7 @@ character's: a voice made from Japanese speaks the other languages.
 2. **Make the voice**, in `/home/hatch/muse-talk-data/koneko-cpu/`:
 
    ```sh
-   python3 tools/clone.py /home/hatch/muse-talk-data/<id>/recording.wav --weights data/voice.bin \
+   python3 tools/clone.py /home/hatch/muse-talk-data/<id>/recording.wav --weights data/voice.bin --prompt-seconds 10 \
      --transcript "<the words in the recording>" --output /home/hatch/muse-talk-data/<id>/voice.json
    ```
 
@@ -72,7 +72,7 @@ character's: a voice made from Japanese speaks the other languages.
 3. **Let the user hear it**, saying two sentences in the character's language:
 
    ```sh
-   python3 tools/generate.py --assets data --voice-file /home/hatch/muse-talk-data/<id>/voice.json --threads 2 \
+   python3 tools/generate.py --assets data --voice-file /home/hatch/muse-talk-data/<id>/voice.json --threads 2 --steps 2 \
      --text "<a glad sentence>" --wav /home/hatch/muse-talk-data/<id>/try-1.wav \
      --text "<a calm sentence>" --wav /home/hatch/muse-talk-data/<id>/try-2.wav --output /home/hatch/muse-talk-data/<id>/try.json
    ```
