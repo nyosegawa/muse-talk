@@ -35,7 +35,7 @@ Se llama Hal. Su aspecto es el de la imagen adjunta. Es alegre y un poco torpe. 
 
 Si adjuntas una imagen de tu personaje, las caras se crean a partir de ella. Para probar el personaje de ejemplo, di «usa el personaje de ejemplo, Sakasegawa».
 
-Muse crea las caras, te las enseña, te deja elegir la voz y construye el espacio. También instala lo que habla: irodori-cpu para un personaje japonés (unos 1,7 GB con su modelo) y koneko-cpu para los demás (unos 1,3 GB).
+Muse crea las caras, te las enseña, te deja elegir la voz y construye el espacio. También instala lo que habla: irodori-cpu para un personaje japonés (unos 1,7 GB con su modelo) y koneko-cpu para los demás (unos 1,6 GB).
 
 Después puedes pedir cosas como estas:
 

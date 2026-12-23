@@ -35,7 +35,7 @@ Their name is Hal. They look like the attached picture. Cheerful and a little cl
 
 Attach a picture of your character, and the faces are made from it. To try the sample character, say "use the sample character, Sakasegawa".
 
-Muse makes the faces, shows them to you, lets you choose a voice and builds the space. It also installs what speaks: irodori-cpu for a Japanese character (about 1.7 GB with its model), koneko-cpu for the others (about 1.3 GB).
+Muse makes the faces, shows them to you, lets you choose a voice and builds the space. It also installs what speaks: irodori-cpu for a Japanese character (about 1.7 GB with its model), koneko-cpu for the others (about 1.6 GB).
 
 Later you can ask for things like these:
 

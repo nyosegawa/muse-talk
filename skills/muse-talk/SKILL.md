@@ -69,7 +69,7 @@ git -C /home/hatch/muse-talk log -1 --format='%h %cI %s'
 ### 1. Say what you will do, once
 
 Before anything else, tell the user in a few lines, and ask once to go ahead: you will install irodori-cpu and its
-model (Japanese, about 1.7 GB) or koneko-cpu and its model (other languages, 1.3 GB) if they are not here, make about
+model (Japanese, about 1.7 GB) or koneko-cpu and its model (other languages, 1.6 GB) if they are not here, make about
 ten face images, make a voice (a few minutes, and the user picks from candidates), and build a space. The sample
 character's faces and voice are ready. [references/voice.md](references/voice.md) says what each kind of voice fetches.
 Muse checks requests that fetch and run code from outside; one clear list lets the user approve it in one step.
@@ -139,7 +139,9 @@ Tell the user, briefly:
 
 ## Update a space
 
-Pull the clone (step 0). Copy from `template/` only what [references/space.md](references/space.md) lists as core
+Pull the clone (step 0). For a character of another language than Japanese, run `scripts/fetch-koneko.py` again: the
+first release of koneko-cpu made voices hoarse. It leaves that release's `koneko-cpu/data/cpp/student_w4/` (0.3 GB)
+behind, which you can delete. Copy from `template/` only what [references/space.md](references/space.md) lists as core
 (`client/src/core/`, `client/src/App.tsx`, `client/src/Widget.tsx`, `server/src/actions.ts`, `privileged.ts`, `schema.ts`, `talk.ts`, `client/build.mjs`, new
 migrations). Do not overwrite `server/src/character.json` or `client/src/character/`: those are the
 user's. A `character.json` without `language` is Japanese, and stays as it is. One of another language without

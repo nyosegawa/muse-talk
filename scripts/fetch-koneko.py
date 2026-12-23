@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Install koneko-cpu, which speaks for a character of another language than Japanese.
 
-  python3 fetch-koneko.py            what is needed to speak (1.3 GB)
+  python3 fetch-koneko.py            what is needed to speak (1.6 GB)
   python3 fetch-koneko.py --clone    and to make a voice from a recording (0.6 GB more)
 
 It puts the latest release in ~/muse-talk-data/koneko-cpu, checked against its SHA256SUMS, and

@@ -81,7 +81,7 @@ class Engine:
         ), timeout=120)
 
     def started_with(self) -> list:
-        return [self.name, str(self.voice_file), self.voice_file.stat().st_mtime]
+        return [self.name, str(self.voice_file), self.voice_file.stat().st_mtime, self.program.stat().st_mtime]
 
 
 class Irodori(Engine):

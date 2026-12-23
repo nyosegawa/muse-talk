@@ -3,7 +3,7 @@
 | The character speaks | Engine | Voice file | Fetches |
 |---|---|---|---|
 | Japanese | irodori-cpu | `/home/hatch/irodori/voices/<id>.voice.gguf` | 1.7 GB |
-| another language | koneko-cpu | `/home/hatch/muse-talk-data/<id>/voice.json` | 1.3 GB; making the voice, 0.6 GB more; a voice in words, irodori-cpu's 1.7 GB too |
+| another language | koneko-cpu | `/home/hatch/muse-talk-data/<id>/voice.json` | 1.6 GB; making the voice, 0.6 GB more; a voice in words, irodori-cpu's 1.7 GB too |
 
 The sample, 逆瀬川ちゃん, has one voice in every language, ready in `/home/hatch/muse-talk/examples/sakasegawa/`:
 `voice.gguf` for Japanese, `voice.zh.json` for Chinese, `voice.json` for the others. For her, do section 1 for the
@@ -68,7 +68,7 @@ character's: a voice made from Japanese speaks the other languages.
    ```
 
    For a Chinese character and a recording that is not in Chinese, add
-   `--read-like ChineseNewsCctv --voices data/cpp/student_w4/voices.json`. Without it the Chinese cannot be understood.
+   `--read-like ChineseNewsCctv --voices data/cpp/default/voices.json`. Without it the Chinese cannot be understood.
 3. **Let the user hear it**, saying two sentences in the character's language:
 
    ```sh
