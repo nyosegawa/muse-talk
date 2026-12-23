@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner.webp" alt="muse-talk" width="768"></p>
 
-<p align="center">Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます。</p>
+<p align="center">Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます。(非公式)</p>
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -67,5 +67,7 @@ irodori-cpu は、返事を書くエージェントと同じ VM で動きます�
 | `examples/sakasegawa/` | サンプルのキャラクター、逆瀬川ちゃんの顔アイコンと作り方 |
 
 ## ライセンス
+
+これは個人が作った非公式のプロジェクトです。Meta とは提携しておらず、Meta の承認やサポートも受けていません。Muse は Meta の製品です。
 
 コードは Apache License 2.0 です([LICENSE](LICENSE))。irodori-cpu のモデル(Irodori-TTS)、chibi-tts と chibi-asr のモデルには、それぞれのライセンスがあります。

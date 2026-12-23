@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner.en.webp" alt="muse-talk" width="768"></p>
 
-<p align="center">Pídeselo a Muse y tendrás un espacio para hablar con tu propio personaje.</p>
+<p align="center">Pídeselo a Muse y tendrás un espacio para hablar con tu propio personaje. (No oficial)</p>
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -61,5 +61,7 @@ No se puede imitar la voz de otra persona sin su consentimiento (licencia de Iro
 | `examples/sakasegawa/` | El personaje de ejemplo, Sakasegawa: sus caras y cómo se hicieron (en japonés) |
 
 ## Licencia
+
+Este es un proyecto no oficial. No está afiliado a Meta ni cuenta con su respaldo o soporte. Muse es un producto de Meta.
 
 El código está bajo la Apache License 2.0 ([LICENSE](LICENSE)). Los modelos de irodori-cpu (Irodori-TTS), chibi-tts y chibi-asr tienen sus propias licencias.

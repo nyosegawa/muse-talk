@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner.en.webp" alt="muse-talk" width="768"></p>
 
-<p align="center">只要拜托 Muse，就能拥有一个和自己的角色聊天的空间。</p>
+<p align="center">只要拜托 Muse，就能拥有一个和自己的角色聊天的空间。（非官方）</p>
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -61,5 +61,7 @@ Muse 会制作表情给你确认，然后搭建空间。如果是日语角色，
 | `examples/sakasegawa/` | 示例角色逆濑川酱的头像和制作方法（日语） |
 
 ## 许可证
+
+这是非官方项目，与 Meta 没有关联，也未获得 Meta 的认可或支持。Muse 是 Meta 的产品。
 
 代码采用 Apache License 2.0（[LICENSE](LICENSE)）。irodori-cpu 的模型（Irodori-TTS）、chibi-tts 和 chibi-asr 的模型各有自己的许可证。

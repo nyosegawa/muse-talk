@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner.en.webp" alt="muse-talk" width="768"></p>
 
-<p align="center">Ask Muse, and get a space where you talk with a character of your own.</p>
+<p align="center">Ask Muse, and get a space where you talk with a character of your own. (Unofficial)</p>
 
 <p align="center">
   English ·
@@ -67,5 +67,7 @@ In Japanese, a sentence whose voice is late is read in a spare voice, [chibi-tts
 | `examples/sakasegawa/` | The sample character, Sakasegawa: her face icons and how they were made (in Japanese) |
 
 ## License
+
+This is an unofficial project. It is not affiliated with, endorsed by or supported by Meta. Muse is a product of Meta.
 
 The code is under the Apache License 2.0 ([LICENSE](LICENSE)). The models of irodori-cpu (Irodori-TTS), chibi-tts and chibi-asr have licenses of their own.
