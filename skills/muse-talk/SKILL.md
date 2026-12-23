@@ -1,6 +1,6 @@
 ---
 name: muse-talk
-description: Make, update and change a Muse space for talking with a character by voice — the character's face icons for ten emotions made by image generation, a voice made with irodori-cpu, replies from Muse's agent spoken sentence by sentence while the face changes. Use when given github.com/nyosegawa/muse-talk, or asked to make a space to talk with a character, a talking companion, an AI friend with a voice and face (話し相手のスペース、キャラと話せるスペース、声で話せる、和角色聊天的空间, un espacio para hablar con un personaje), or to change such a space's character, faces, voice or look (ガワ、見た目、立ち絵、顔、声を変えて). Not for reading text aloud once (use irodori-cpu's own skill) or for spaces with no character.
+description: Make, update and change a Muse space for talking with a character by voice — the character's face icons for ten emotions made by image generation, a voice made with irodori-cpu, replies from Muse's agent spoken sentence by sentence while the face changes. Use when given github.com/nyosegawa/muse-talk, or asked to make a space to talk with a character, a talking companion, an AI friend with a voice and face (話し相手のスペース、キャラと話せるスペース、声で話せる、和角色聊天的空间, 캐릭터와 대화하는 스페이스, un espacio para hablar con un personaje), or to change such a space's character, faces, voice or look (ガワ、見た目、立ち絵、顔、声を変えて). Not for reading text aloud once (use irodori-cpu's own skill) or for spaces with no character.
 ---
 
 # muse-talk
@@ -9,7 +9,7 @@ This skill makes a space where the user talks with a character. The user types (
 your Muse agent answers as the character in a task; each sentence of the reply carries an emotion, and the page shows
 the face for that emotion while the sentence's voice plays.
 
-**The character's language** is `ja`, `en`, `zh-Hans` or `es`: `language` in `character.json`. It sets the page's words
+**The character's language** is `ja`, `en`, `zh-Hans`, `ko` or `es`: `language` in `character.json`. It sets the page's words
 and the language of the replies. Voice and microphone work in **Japanese only** for now. With another language the
 conversation is in text: skip every step here about irodori-cpu, chibi-tts, the voice and the microphone, and say so to
 the user before you start. Talk to the user in the language they write to you in.
@@ -72,7 +72,7 @@ one clear list lets the user approve it in one step.
 Ask only what you cannot decide. If the user wants the sample, use 逆瀬川ちゃん from
 `/home/hatch/muse-talk/examples/sakasegawa/` (her faces are ready; skip step 3).
 In another language, translate the fields of the template's `character.json`; her name is Sakasegawa in `en` and `es`,
-and 逆濑川酱 in `zh-Hans`.
+逆濑川酱 in `zh-Hans` and 사카세가와 in `ko`.
 
 - The language the character speaks. Take the one the user writes in, unless they say otherwise.
 - Name, and an ASCII id for files (`sakasegawa`).

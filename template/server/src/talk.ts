@@ -28,7 +28,7 @@ export type Character = typeof character;
 
 export { character };
 
-export type Language = "ja" | "en" | "zh-Hans" | "es";
+export type Language = "ja" | "en" | "zh-Hans" | "es" | "ko";
 
 /** The language the character speaks and the page is written in. A character.json without it is Japanese. */
 export const language: Language = ((character as { language?: string }).language ?? "ja") as Language;
@@ -38,7 +38,7 @@ export const hasVoice = language === "ja";
 
 /** The sentences of a reply as one text. */
 export function joinSentences(segments: { text: string }[]): string {
-  return segments.map((s) => s.text).join(language === "en" || language === "es" ? " " : "");
+  return segments.map((s) => s.text).join(language === "ja" || language === "zh-Hans" ? "" : " ");
 }
 
 export function isEmotion(value: string): value is Emotion {
@@ -60,7 +60,7 @@ export function warmPrompt(): string {
 2. このスペースの voiceReady アクションを { "ok": true } で呼ぶ。コマンドが失敗したときは { "ok": false } で呼ぶ。`;
 }
 
-const LANGUAGE_NAMES = { en: "English", "zh-Hans": "Simplified Chinese", es: "Spanish" };
+const LANGUAGE_NAMES = { en: "English", "zh-Hans": "Simplified Chinese", es: "Spanish", ko: "Korean" };
 
 type PastTurn = { userText: string; segments: Segment[] | null };
 

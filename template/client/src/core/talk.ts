@@ -52,7 +52,7 @@ const RESUME_WITHIN = 3 * 60_000; // a reply still due when the page opens is wa
 const REST_AFTER = 5_000; // ms after a reply until the face is neutral again
 
 // ms to read one character
-const READING_MS = { ja: 110, "zh-Hans": 160, en: 55, es: 55 };
+const READING_MS = { ja: 110, "zh-Hans": 160, en: 55, es: 55, ko: 120 };
 
 /** How long to show a sentence that has no voice. */
 function readingTime(text: string): number {

@@ -6,6 +6,7 @@
   English ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ko.md">한국어</a> ·
   <a href="README.es.md">Español</a>
 </p>
 
@@ -13,15 +14,15 @@
 
 muse-talk is a template for a Muse space, and the instructions Muse's agent follows to build it. You say something, and the character answers, changing expression sentence by sentence.
 
-<p align="center"><img src="docs/images/languages.webp" alt="The space in English, Japanese, Simplified Chinese and Spanish" width="768"></p>
+<p align="center"><img src="docs/images/languages.webp" alt="The space in English, Japanese, Simplified Chinese, Korean and Spanish" width="768"></p>
 
 - **Muse itself writes the replies.** It gets the character's personality, way of talking and memories. Each sentence comes with an emotion, and the face icon changes to match.
 - **Muse draws the faces.** It makes ten expressions, such as happy, laughing, shy, surprised and sad, from one base image with its image generation, then looks at them and crops them.
-- **The character speaks English, Simplified Chinese, Spanish or Japanese.** The page and the replies are in that language.
+- **The character speaks English, Simplified Chinese, Korean, Spanish or Japanese.** The page and the replies are in that language.
 - **Voice works in Japanese for now.** A Japanese character answers aloud with [irodori-cpu](https://github.com/nyosegawa/irodori-cpu), in a voice made from your own recording or from a description, and you can talk to it by voice in the Android app. In the other languages you type, and the reply comes as text.
 - **Ask Muse to change the look.** The default is a room by a window that turns from day to evening to night with the clock.
 
-<p align="center"><img src="docs/images/wide.webp" alt="The space on a PC" width="768"></p>
+<p align="center"><img src="docs/images/wide.en.webp" alt="The space on a PC" width="768"></p>
 
 ## How to use it
 

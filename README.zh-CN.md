@@ -6,6 +6,7 @@
   <a href="README.md">English</a> ·
   <a href="README.ja.md">日本語</a> ·
   简体中文 ·
+  <a href="README.ko.md">한국어</a> ·
   <a href="README.es.md">Español</a>
 </p>
 
@@ -13,15 +14,15 @@
 
 muse-talk 是 Muse 空间的模板，也是 Muse 的智能体搭建它时遵循的说明。你说一句话，角色就会回答，表情会随每句话变化。
 
-<p align="center"><img src="docs/images/languages.webp" alt="英语、日语、简体中文和西班牙语的空间" width="768"></p>
+<p align="center"><img src="docs/images/languages.webp" alt="英语、日语、简体中文、韩语和西班牙语的空间" width="768"></p>
 
 - **回复由 Muse 自己来写。** 它会拿到角色的性格、说话方式和记住的事。每句话都带有一种情绪，头像会切换成对应的表情。
 - **表情由 Muse 绘制。** 它用图像生成，从一张基准图做出开心、大笑、害羞、惊讶、难过等十种表情，再自己看图裁剪。
-- **角色可以说简体中文、英语、西班牙语或日语。** 页面和回复都使用该语言。
+- **角色可以说简体中文、英语、韩语、西班牙语或日语。** 页面和回复都使用该语言。
 - **语音目前只支持日语。** 日语角色会用 [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) 出声回答，声音可以用你自己的录音或文字描述来制作；在 Android 应用中还可以用语音和角色说话。其他语言目前是打字聊天，回复显示为文字。
 - **外观可以让 Muse 修改。** 默认是窗边的房间，会随时间从白天变为傍晚和夜晚。
 
-<p align="center"><img src="docs/images/wide.webp" alt="电脑上的空间" width="768"></p>
+<p align="center"><img src="docs/images/wide.zh-CN.webp" alt="电脑上的空间" width="768"></p>
 
 ## 使用方法
 

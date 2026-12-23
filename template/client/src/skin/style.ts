@@ -33,6 +33,7 @@ export const CSS = `
 }
 .mt:lang(en), .mt:lang(es) { font-family: ui-rounded, "Nunito", system-ui, sans-serif; }
 .mt:lang(zh) { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+.mt:lang(ko) { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
 .mt.scene-evening {
   --glass: rgba(48, 24, 52, 0.5);
   --solid: #2f1b35;
@@ -127,6 +128,7 @@ export const CSS = `
 }
 .bubble::before { content: ""; position: absolute; top: -9px; left: calc(50% - 11px); width: 22px; height: 10px; background: var(--bubble); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .bubble p { max-height: 100%; overflow-y: auto; font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; word-break: auto-phrase; text-wrap: balance; animation: appear 0.25s ease-out; }
+.mt:lang(ko) .bubble p { word-break: keep-all; }
 @keyframes appear { from { opacity: 0; } }
 .dots { display: flex; gap: 7px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: #8a93ab; animation: hop 1.2s ease-in-out infinite; }

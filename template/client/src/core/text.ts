@@ -130,7 +130,7 @@ const zhHans: Text = {
   noTurns: "还没有聊过天。",
   noReply: "还没有回复",
   notDelivered: "未能送达",
-  replay: "再听一遍",
+  replay: "再看一遍",
   stop: "停止",
   noMemories: `还没有记住任何事。聊着聊着，${name}就会记住重要的事。`,
   memoriesFailed: "加载失败。请关闭后重新打开。",
@@ -180,7 +180,7 @@ const es: Text = {
   noTurns: "Aún no hay ninguna conversación.",
   noReply: "Aún no hay respuesta",
   notDelivered: "No se pudo entregar",
-  replay: "Oír otra vez",
+  replay: "Ver otra vez",
   stop: "Detener",
   noMemories: `Aún no hay recuerdos. Al ir hablando, ${name} recordará lo importante.`,
   memoriesFailed: "No se pudo cargar. Cierra y vuelve a abrir.",
@@ -207,11 +207,61 @@ const es: Text = {
   earsFailed: "No se pudo preparar el micrófono",
 };
 
-const TEXTS: Record<Language, Text> = { ja, en, "zh-Hans": zhHans, es };
+const ko: Text = {
+  idle: "대화할 수 있어요",
+  waiting: "생각하고 있어요",
+  speaking: "말하고 있어요",
+  thinking: "생각 중",
+
+  talkTo: `${name}에게 말 걸기`,
+  listening: "듣고 있어요",
+  micStart: "음성으로 말하기",
+  micStop: "음성 입력 끝내기",
+  send: "보내기",
+  stopSpeaking: "말 멈추기",
+  tapToHear: "탭하면 목소리가 나와요",
+  preparingEars: "들을 준비를 하고 있어요",
+  spareVoice: "지금은 예비 목소리로 말하고 있어요",
+
+  log: "지금까지의 대화",
+  memory: "기억하는 것",
+  settings: "설정",
+  close: "닫기",
+  noTurns: "아직 나눈 대화가 없어요.",
+  noReply: "아직 답장이 없어요",
+  notDelivered: "전달되지 않았어요",
+  replay: "다시 보기",
+  stop: "멈추기",
+  noMemories: `아직 기억하는 것이 없어요. 대화를 나누다 보면 ${name}에게 소중한 기억이 쌓여요.`,
+  memoriesFailed: "불러오지 못했어요. 닫았다가 다시 열어 주세요.",
+  forget: "잊게 하기",
+
+  voice: "목소리로 답하기",
+  voiceNote: "끄면 글로만 답해요.",
+  roomTime: "방의 시간대",
+  roomTimeNote: "‘자동’이면 시각에 맞춰 바뀌어요.",
+  auto: "자동",
+  day: "낮",
+  evening: "저녁",
+  night: "밤",
+  history: "대화 기록",
+  historyNote: `지워도 ${name}의 기억은 남아요.`,
+  clear: "기록 지우기",
+  clearAll: "모두 지우기",
+  cancel: "취소",
+
+  loadFailed: "대화를 불러오지 못했어요",
+  sendFailed: "보내지 못했어요",
+  noAnswer: "답장이 오지 않았어요. 다시 한번 말을 걸어 주세요.",
+  micRefused: "마이크를 사용할 수 없어요. 글로 말을 걸어 주세요.",
+  earsFailed: "들을 준비를 하지 못했어요",
+};
+
+const TEXTS: Record<Language, Text> = { ja, en, "zh-Hans": zhHans, es, ko };
 
 export const text = TEXTS[language];
 
 /** A message with the technical reason after it. */
 export function withReason(message: string, reason: string): string {
-  return language === "ja" || language === "zh-Hans" ? `${message}(${reason})` : `${message} (${reason})`;
+  return language === "en" || language === "es" ? `${message} (${reason})` : `${message}(${reason})`;
 }

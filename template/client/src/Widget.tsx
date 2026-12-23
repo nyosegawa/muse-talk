@@ -13,6 +13,7 @@ const CSS = `
   background: linear-gradient(160deg, #1c2a55, #0d1430);
   font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }
 .mtw:lang(en), .mtw:lang(es), .mtw:lang(zh) { font-family: system-ui, "Noto Sans SC", sans-serif; }
+.mtw:lang(ko) { font-family: system-ui, "Noto Sans KR", sans-serif; word-break: keep-all; }
 .mtw-in { height: 100%; box-sizing: border-box; padding: 12px; display: flex; align-items: center; gap: 12px; }
 .mtw img { width: 72px; height: 72px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255, 211, 143, 0.7); }
 .mtw-text { min-width: 0; flex: 1; }

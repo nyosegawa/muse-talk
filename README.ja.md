@@ -6,6 +6,7 @@
   <a href="README.md">English</a> ·
   日本語 ·
   <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ko.md">한국어</a> ·
   <a href="README.es.md">Español</a>
 </p>
 
@@ -19,7 +20,7 @@ muse-talk は、Muse のスペースのテンプレートと、それを組み�
 - **顔アイコンは Muse が画像生成で作ります。** 喜び、笑い、照れ、驚き、悲しみなど10の表情を、1枚の基準の絵から作り、Muse が見て切り抜きます。
 - **声は [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) で作ります。** 自分の声の録音から作ることも、「明るく若い女性の声」のように言葉で作ることもできます。声が間に合わない文は、予備の声([chibi-tts](https://github.com/simulacra-inc/chibi-tts))で読みます。
 - **PC では文字で、Android では声でも話せます。** PC の Muse ではスペースがマイクを使えないので、文字で話しかけて声で返事を聞きます。
-- **英語、簡体字中国語、スペイン語のキャラクターも作れます。** 今の声とマイクは日本語だけなので、ほかの言語では文字で会話します。
+- **英語、簡体字中国語、韓国語、スペイン語のキャラクターも作れます。** 今の声とマイクは日本語だけなので、ほかの言語では文字で会話します。
 - **見た目は Muse に頼んで変えられます。** 既定のガワは、時刻で昼、夕方、夜が変わる窓辺の部屋です。
 
 <p align="center"><img src="docs/images/wide.webp" alt="PC の画面" width="768"></p>
