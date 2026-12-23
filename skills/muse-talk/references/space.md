@@ -29,7 +29,7 @@ Keep the scaffold's `main.tsx`, `api.ts`, `theme.css`, `index.html` and `spaceTa
   there by file URL, because bundling chibi-runtime into `server/dist` loses its wasm.
 - A type declaration for images, if the scaffold has none, e.g. in `client/src/globals.d.ts`:
   `declare module "*.webp" { const src: string; export default src; }`
-- `space.json`: give the space a description such as 「<name>と、声で話せるスペース」. If the scaffold declares widgets,
+- `space.json`: give the space a description such as 「<name>と、声で話せるスペース」, in the character's language. If the scaffold declares widgets,
   keep them; `Widget.tsx` draws the face with the last reply.
 
 ## 3. character.json
@@ -39,6 +39,8 @@ task runs `speak-reply.py --config <space>/server/src/character.json`, and the s
 `<space>/shared/voice/`. `install.repoDir` is `/home/hatch/muse-talk`.
 
 ## 4. Folders and models the handler reads
+
+Japanese only; skip this for another language.
 
 ```sh
 mkdir -p <space>/shared/voice

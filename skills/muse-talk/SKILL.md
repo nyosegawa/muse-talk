@@ -1,6 +1,6 @@
 ---
 name: muse-talk
-description: Make, update and change a Muse space for talking with a character by voice — the character's face icons for ten emotions made by image generation, a voice made with irodori-cpu, replies from Muse's agent spoken sentence by sentence while the face changes. Use when given github.com/nyosegawa/muse-talk, or asked to make a space to talk with a character, a talking companion, an AI friend with a voice and face (話し相手のスペース、キャラと話せるスペース、声で話せる、muse-talk), or to change such a space's character, faces, voice or look (ガワ、見た目、立ち絵、顔、声を変えて). Not for reading text aloud once (use irodori-cpu's own skill) or for spaces with no character.
+description: Make, update and change a Muse space for talking with a character by voice — the character's face icons for ten emotions made by image generation, a voice made with irodori-cpu, replies from Muse's agent spoken sentence by sentence while the face changes. Use when given github.com/nyosegawa/muse-talk, or asked to make a space to talk with a character, a talking companion, an AI friend with a voice and face (話し相手のスペース、キャラと話せるスペース、声で話せる、和角色聊天的空间, un espacio para hablar con un personaje), or to change such a space's character, faces, voice or look (ガワ、見た目、立ち絵、顔、声を変えて). Not for reading text aloud once (use irodori-cpu's own skill) or for spaces with no character.
 ---
 
 # muse-talk
@@ -8,6 +8,11 @@ description: Make, update and change a Muse space for talking with a character b
 This skill makes a space where the user talks with a character. The user types (or, in the Android app, speaks);
 your Muse agent answers as the character in a task; each sentence of the reply carries an emotion, and the page shows
 the face for that emotion while the sentence's voice plays.
+
+**The character's language** is `ja`, `en`, `zh-Hans` or `es`: `language` in `character.json`. It sets the page's words
+and the language of the replies. Voice and microphone work in **Japanese only** for now. With another language the
+conversation is in text: skip every step here about irodori-cpu, chibi-tts, the voice and the microphone, and say so to
+the user before you start. Talk to the user in the language they write to you in.
 
 How it works, so that you can fix it when something goes wrong:
 
@@ -58,14 +63,18 @@ git -C /home/hatch/muse-talk log -1 --format='%h %cI %s'
 
 Before anything else, tell the user in a few lines, and ask once to go ahead: you will install irodori-cpu and fetch
 its model (about 1.7 GB, a few minutes) if they are not here, make about ten face images, make a voice (a few minutes,
-and the user picks from candidates), and build a space. Muse checks requests that fetch and run code from outside;
+and the user picks from candidates), and build a space. For a character who does not
+speak Japanese, leave out irodori-cpu and the voice, and say that replies come as text. Muse checks requests that fetch and run code from outside;
 one clear list lets the user approve it in one step.
 
 ### 2. Ask about the character
 
 Ask only what you cannot decide. If the user wants the sample, use 逆瀬川ちゃん from
 `/home/hatch/muse-talk/examples/sakasegawa/` (her faces are ready; skip step 3).
+In another language, translate the fields of the template's `character.json`; her name is Sakasegawa in `en` and `es`,
+and 逆濑川酱 in `zh-Hans`.
 
+- The language the character speaks. Take the one the user writes in, unless they say otherwise.
 - Name, and an ASCII id for files (`sakasegawa`).
 - How the character looks: an image the user attaches (best), or words.
 - Personality and way of talking; first person (わたし, ぼく); what to call the user.
@@ -76,7 +85,7 @@ Ask only what you cannot decide. If the user wants the sample, use 逆瀬川ち�
 Follow [references/faces.md](references/faces.md). The result is ten 512 px webp files, one per emotion, that the user
 has seen as one sheet and accepted.
 
-### 4. Make the voice
+### 4. Make the voice (Japanese only)
 
 Follow [references/voice.md](references/voice.md). The result is `/home/hatch/irodori/voices/<id>.voice.gguf`, which the
 user has heard and accepted.
@@ -86,25 +95,31 @@ user has heard and accepted.
 Follow [references/space.md](references/space.md): make a TypeScript space with your usual tools, copy the template in,
 write `character.json`, put the faces, fetch chibi-tts's models, build and publish.
 
-`server/src/character.json` fields: `name`, `title` (the space's title), `userName`, `firstPerson`, `persona`,
+`server/src/character.json` fields: `language`, `name`, `title` (the space's title), `userName`, `firstPerson`, `persona`,
 `speakingStyle`, `greeting` (shown before the first reply), `voice.irodori.voiceFile`, `voice.chibi.voice` (`mio` or
 `yamato`), `voice.styleByEmotion` (how to speak each emotion, as irodori-cpu `instructions`), `install.repoDir`,
-`install.spaceDir` (this space's folder).
+`install.spaceDir` (this space's folder). Write the fields that people read (`title` to `greeting`) in the character's
+language. For a language other than Japanese, leave `voice` as the template has it; it is not used.
 
 ### 6. Start the voice and check one reply
+
+In Japanese, start the voice first:
 
 ```sh
 python3 /home/hatch/muse-talk/scripts/speak-reply.py --config <space>/server/src/character.json --setup
 ```
 
-It starts `irodori-cpu serve` with the character's voice (about 15 s). Then call the space's `talk` action yourself with
-`{ "text": "はじめまして！" }` and, within a minute, check that `getTurn` has `segments` and that
+It starts `irodori-cpu serve` with the character's voice (about 15 s).
+
+Then, in any language, call the space's `talk` action yourself with
+`{ "text": "はじめまして！" }` (a greeting in the character's language) and, within a minute, check that `getTurn` has
+`segments` in that language and, in Japanese, that
 `<space>/shared/voice/turn-<id>-1.wav` exists. If either is missing, see
 [When something goes wrong](#when-something-goes-wrong) before handing over.
 
 ### 7. Hand it over
 
-Tell the user, briefly:
+Tell the user, briefly (without Japanese, only that they type and the character answers in text, and the last item):
 
 - On a PC, type and press Enter; the character answers aloud. The PC app opens spaces in a frame without a microphone,
   so there is no microphone button there.
@@ -119,7 +134,7 @@ Tell the user, briefly:
 Pull the clone (step 0). Copy from `template/` only what [references/space.md](references/space.md) lists as core
 (`client/src/core/`, `client/src/App.tsx`, `client/src/Widget.tsx`, `server/src/actions.ts`, `privileged.ts`, `schema.ts`, `talk.ts`, `client/build.mjs`, new
 migrations). Do not overwrite `server/src/character.json` or `client/src/character/`: those are the
-user's. For `client/src/skin/`, ask first: if the user never changed the look, copy the template's whole folder; if they
+user's. A `character.json` without `language` is Japanese, and stays as it is. For `client/src/skin/`, ask first: if the user never changed the look, copy the template's whole folder; if they
 did, carry their changes over to it, since an old skin may use parts of core that have changed. Take away files the
 template no longer has. Rebuild, and run `speak-reply.py --setup` if `scripts/` changed.
 
@@ -127,11 +142,11 @@ template no longer has. Rebuild, and run `speak-reply.py --setup` if `scripts/` 
 
 | What the user sees | Look at | Usually |
 |---|---|---|
-| 「返事が届きませんでした」 | whether a task ran for the turn | spawnTask failed or the task agent did not call `saveReply`; try once more |
+| 「返事が届きませんでした」 ("No reply came") | whether a task ran for the turn | spawnTask failed or the task agent did not call `saveReply`; try once more |
 | always the spare voice | `<space>/shared/voice/status.json`, `/home/hatch/muse-talk/run/serve.log` | the server is down: run `speak-reply.py --setup`; or the voice file moved |
 | the spare voice only in the first reply | when `irodori-cpu serve` was started | the user spoke before the voice was ready (`warmVoice` in `actions.ts` starts it when the page opens) |
 | the spare voice takes seconds | `<space>/voice/chibi/` | the models are missing: run `scripts/fetch-chibi.py <space>` |
 | the page reloads by itself after a reply | `actions.ts` | an action the agent calls must not call `ctx.invalidateQueries()` |
-| the microphone button is missing on Android | `micSupport()` in `core/input.ts` | the screen gives no microphone; typing still works |
+| the microphone button is missing on Android | `micSupport()` in `core/input.ts` | the character does not speak Japanese, or the screen gives no microphone; typing still works |
 
 The voice files stay for a day; `speak-reply.py` removes older ones.

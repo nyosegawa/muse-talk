@@ -4,7 +4,7 @@
 // hosts vary: a small square stacks the face over the text, a wide one sets
 // them side by side, and the text is cut to the lines that fit.
 import { useEffect, useState } from "react";
-import { character } from "../../server/src/talk";
+import { character, joinSentences, language } from "../../server/src/talk";
 import { api } from "./api";
 import { faceOf } from "./core/faces";
 
@@ -12,6 +12,7 @@ const CSS = `
 .mtw { position: fixed; inset: 0; container-type: size; overflow: hidden; color: #f4f5fb;
   background: linear-gradient(160deg, #1c2a55, #0d1430);
   font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }
+.mtw:lang(en), .mtw:lang(es), .mtw:lang(zh) { font-family: system-ui, "Noto Sans SC", sans-serif; }
 .mtw-in { height: 100%; box-sizing: border-box; padding: 12px; display: flex; align-items: center; gap: 12px; }
 .mtw img { width: 72px; height: 72px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255, 211, 143, 0.7); }
 .mtw-text { min-width: 0; flex: 1; }
@@ -39,11 +40,11 @@ export function Widget() {
       const turn = [...s.turns].reverse().find((t) => t.segments && t.segments.length > 0);
       const segs: { emotion: string; text: string }[] = turn?.segments ?? [];
       const first = segs[0];
-      if (first) setLast({ emotion: first.emotion, text: segs.map((x) => x.text).join("") });
+      if (first) setLast({ emotion: first.emotion, text: joinSentences(segs) });
     });
   }, []);
   return (
-    <div className="mtw">
+    <div className="mtw" lang={language}>
       <style>{CSS}</style>
       <div className="mtw-in">
         <img src={faceOf(last?.emotion ?? "happy")} alt="" />

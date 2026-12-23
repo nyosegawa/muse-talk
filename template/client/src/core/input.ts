@@ -6,10 +6,15 @@
 // permission dialog appears. Nothing inside the space can change that, so on
 // such a screen the skin offers only the text field: the user types, and the
 // character still answers aloud.
+//
+// chibi-asr, the ears, hears Japanese only, so with a character of another
+// language there is no microphone on any screen.
+import { language } from "../../../server/src/talk";
 
 export type MicSupport = { usable: boolean; reason: string | null };
 
 export function micSupport(): MicSupport {
+  if (language !== "ja") return { usable: false, reason: "聞き取れるのは日本語だけ" };
   if (!window.isSecureContext) return { usable: false, reason: "安全な接続ではない画面" };
   if (!navigator.mediaDevices?.getUserMedia) return { usable: false, reason: "マイクの機能がない画面" };
   const policy = (document as unknown as { featurePolicy?: { allowsFeature?: (n: string) => boolean } }).featurePolicy;

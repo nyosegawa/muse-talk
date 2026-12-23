@@ -16,12 +16,7 @@ const ROOMS = {
 export type Scene = keyof typeof ROOMS;
 export type SceneChoice = Scene | "auto";
 
-export const SCENE_CHOICES: { value: SceneChoice; label: string }[] = [
-  { value: "auto", label: "自動" },
-  { value: "day", label: "昼" },
-  { value: "evening", label: "夕方" },
-  { value: "night", label: "夜" },
-];
+export const SCENE_CHOICES: SceneChoice[] = ["auto", "day", "evening", "night"];
 
 const STORAGE_KEY = "muse-talk:scene";
 
@@ -37,7 +32,7 @@ function sceneAt(date: Date): Scene {
 function savedChoice(): SceneChoice {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return SCENE_CHOICES.find((c) => c.value === saved)?.value ?? "auto";
+    return SCENE_CHOICES.find((choice) => choice === saved) ?? "auto";
   } catch {
     return "auto";
   }

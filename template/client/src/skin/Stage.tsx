@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { character } from "../../../server/src/talk";
 import { faceOf } from "../core/faces";
 import { audioLevel, EMOTIONS, type Emotion, type Mood } from "../core/talk";
+import { text } from "../core/text";
 
 /** Writes the voice's loudness to --level on the element, every frame. */
 function useVoiceLevel(active: boolean) {
@@ -43,7 +44,7 @@ export function Stage({ mood, emotion, line }: { mood: Mood; emotion: Emotion; l
       <div className="speech">
         <div className="bubble" aria-live="polite">
           {mood === "waiting" ? (
-            <span className="dots" role="img" aria-label="考え中">
+            <span className="dots" role="img" aria-label={text.thinking}>
               <i />
               <i />
               <i />

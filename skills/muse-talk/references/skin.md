@@ -27,6 +27,8 @@ A change of colors needs only the tokens in `style.ts`; another background only 
 | `useEars()`, `ears` from `../core/ears` | the microphone: `status`, `partial`, `progress`, `error`; `start()`, `stop()` |
 | `micSupport()` from `../core/input` | whether this screen can use a microphone at all |
 | `character` from `../../../server/src/talk` | the name, greeting and the rest of `character.json` |
+| `text` from `../core/text` | the page's words in the character's language |
+| `hasVoice`, `language`, `joinSentences()` from `../../../server/src/talk` | whether the language has a voice, the language, and a reply's sentences as one text |
 | `api` from `../api` | `listMemories`, `forget`, and the other actions |
 
 The skin must call `talk.load()` once when it mounts, call `talk.send()` (or `talk.unlock()`) from a tap or key press so
@@ -35,6 +37,8 @@ cannot play until then.
 
 ## Keep these
 
+- Take the words on the page from `text`, so that they come in the character's language. For a word it does not have, write
+  it in the skin, in that language. Show nothing about the voice when `hasVoice` is false.
 - The text field carries `{...FIELDS.talk.text}` (see space.md); the build checks it.
 - On a PC the space runs in a frame with no microphone and no clipboard. Do not make anything depend on either: show the
   microphone button only when `micSupport().usable`, and show text to select instead of a copy button.

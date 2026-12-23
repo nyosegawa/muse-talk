@@ -5,8 +5,9 @@
 // The skin reads the state with useTalk() and calls the methods of `talk`.
 import { useSyncExternalStore } from "react";
 import { api } from "../api";
-import { EMOTIONS, type Emotion, type Segment } from "../../../server/src/talk";
+import { EMOTIONS, hasVoice, language, type Emotion, type Segment } from "../../../server/src/talk";
 import { audioLevel, audioReady, playBuffer, stopAudio, unlockAudio } from "./audio";
+import { text as words, withReason } from "./text";
 import { replyVoice, sleep, type VoiceSource } from "./voice";
 
 export { audioLevel, EMOTIONS };
@@ -50,9 +51,12 @@ const REPLY_TIMEOUT = 120_000;
 const RESUME_WITHIN = 3 * 60_000; // a reply still due when the page opens is waited for if this recent
 const REST_AFTER = 5_000; // ms after a reply until the face is neutral again
 
+// ms to read one character
+const READING_MS = { ja: 110, "zh-Hans": 160, en: 55, es: 55 };
+
 /** How long to show a sentence that has no voice. */
 function readingTime(text: string): number {
-  return 600 + text.length * 110;
+  return 600 + text.length * READING_MS[language];
 }
 
 class TalkStore {
@@ -66,7 +70,7 @@ class TalkStore {
     voiceSource: null,
     notice: null,
     needsTap: false,
-    voiceOn: true,
+    voiceOn: hasVoice,
   };
   private listeners = new Set<() => void>();
   private opened = false;
@@ -118,9 +122,9 @@ class TalkStore {
     document.addEventListener("visibilitychange", this.warm);
     try {
       const { turns, settings } = await api.getState({});
-      this.set({ loaded: true, turns: turns as Turn[], voiceOn: settings.voice !== "off" });
+      this.set({ loaded: true, turns: turns as Turn[], voiceOn: hasVoice && settings.voice !== "off" });
     } catch (error) {
-      this.fail(`会話を読み込めませんでした(${String(error)})`);
+      this.fail(withReason(words.loadFailed, String(error)));
       return;
     }
     const last = this.state.turns.at(-1);
@@ -134,7 +138,7 @@ class TalkStore {
 
   /** Ask for the voice to be made ready; the server decides whether it is due. */
   private warm = () => {
-    if (document.visibilityState !== "visible") return;
+    if (!hasVoice || document.visibilityState !== "visible") return;
     api.warmVoice({}).catch(() => {
       // Only a head start: without it, the first reply uses the spare voice.
     });
@@ -154,9 +158,9 @@ class TalkStore {
       if (!live()) return;
       this.putTurn(turn);
       if (turn.dispatched) await this.waitForReply(turn.id, live);
-      else this.fail(turn.error ?? "Muse に届きませんでした");
+      else this.fail(turn.error ? withReason(words.notDelivered, turn.error) : words.notDelivered);
     } catch (error) {
-      if (live()) this.fail(`送れませんでした(${String(error)})`);
+      if (live()) this.fail(withReason(words.sendFailed, String(error)));
     }
   }
 
@@ -175,7 +179,7 @@ class TalkStore {
         return;
       }
     }
-    this.fail("返事が届きませんでした。もう一度話しかけてみてください。");
+    this.fail(words.noAnswer);
   }
 
   /** Say an old reply again. */

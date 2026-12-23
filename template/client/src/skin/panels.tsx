@@ -2,10 +2,11 @@
 // the settings. A sheet from the bottom on a phone, a card at the side on a
 // wide screen.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { character } from "../../../server/src/talk";
+import { hasVoice, joinSentences } from "../../../server/src/talk";
 import { api } from "../api";
 import { faceOf } from "../core/faces";
 import { talk, type TalkState, type Turn } from "../core/talk";
+import { text, withReason } from "../core/text";
 import { ICONS } from "./icons";
 import { SCENE_CHOICES, type SceneChoice } from "./scene";
 
@@ -23,7 +24,7 @@ function Panel({ title, onClose, children }: { title: string; onClose: () => voi
       <section className="panel" aria-label={title}>
         <header>
           <h2>{title}</h2>
-          <button className="round" aria-label="閉じる" onClick={onClose}>
+          <button className="round" aria-label={text.close} onClick={onClose}>
             {ICONS.close}
           </button>
         </header>
@@ -37,16 +38,16 @@ function Panel({ title, onClose, children }: { title: string; onClose: () => voi
 
 function Reply({ turn, speaking, busy }: { turn: Turn; speaking: boolean; busy: boolean }) {
   if (!turn.segments) {
-    return <p className="hint">{turn.error ? `届きませんでした(${turn.error})` : "返事はまだありません"}</p>;
+    return <p className="hint">{turn.error ? withReason(text.notDelivered, turn.error) : text.noReply}</p>;
   }
   return (
     <div className="reply">
       <img src={faceOf(turn.segments[0]?.emotion ?? "neutral")} alt="" />
       <div>
-        <p>{turn.segments.map((s) => s.text).join("")}</p>
+        <p>{joinSentences(turn.segments)}</p>
         <button className="button small" disabled={busy} onClick={() => (speaking ? talk.stop() : talk.replay(turn.id))}>
           {speaking ? ICONS.stop : ICONS.play}
-          {speaking ? "止める" : "もう一度聞く"}
+          {speaking ? text.stop : text.replay}
         </button>
       </div>
     </div>
@@ -60,8 +61,8 @@ export function LogPanel({ state, onClose }: { state: TalkState; onClose: () => 
     end.current?.scrollIntoView({ block: "end" });
   }, [last?.id, last?.repliedAt]);
   return (
-    <Panel title="これまでの会話" onClose={onClose}>
-      {state.loaded && state.turns.length === 0 && <p className="hint">まだ何も話していません。</p>}
+    <Panel title={text.log} onClose={onClose}>
+      {state.loaded && state.turns.length === 0 && <p className="hint">{text.noTurns}</p>}
       {state.turns.map((turn) => (
         <article key={turn.id}>
           <p className="said">{turn.userText}</p>
@@ -91,17 +92,15 @@ export function MemoryPanel({ onClose }: { onClose: () => void }) {
     setMemories((old) => old?.filter((m) => m.id !== id) ?? null);
   }
   return (
-    <Panel title="覚えていること" onClose={onClose}>
-      {failed && <p className="hint">読み込めませんでした。閉じて、もう一度開いてください。</p>}
-      {memories?.length === 0 && (
-        <p className="hint">まだ何も覚えていません。話しているうちに、{character.name}が大事なことを覚えていきます。</p>
-      )}
+    <Panel title={text.memory} onClose={onClose}>
+      {failed && <p className="hint">{text.memoriesFailed}</p>}
+      {memories?.length === 0 && <p className="hint">{text.noMemories}</p>}
       <ul>
         {memories?.map((memory) => (
           <li key={memory.id}>
             <span>{memory.text}</span>
             <button className="button small" onClick={() => void forget(memory.id)}>
-              忘れてもらう
+              {text.forget}
             </button>
           </li>
         ))}
@@ -117,17 +116,17 @@ function ClearHistory() {
   if (!asking) {
     return (
       <button className="button" onClick={() => setAsking(true)}>
-        履歴を消す
+        {text.clear}
       </button>
     );
   }
   return (
     <div className="choices">
       <button className="button danger" onClick={() => void talk.clearHistory().then(() => setAsking(false))}>
-        すべて消す
+        {text.clearAll}
       </button>
       <button className="button" onClick={() => setAsking(false)}>
-        やめる
+        {text.cancel}
       </button>
     </div>
   );
@@ -145,34 +144,36 @@ export function SettingsPanel({
   onClose: () => void;
 }) {
   return (
-    <Panel title="設定" onClose={onClose}>
-      <div className="setting inline">
-        <div>
-          <h3>声で返事をする</h3>
-          <p>オフにすると、文字だけで返事をします。</p>
+    <Panel title={text.settings} onClose={onClose}>
+      {hasVoice && (
+        <div className="setting inline">
+          <div>
+            <h3>{text.voice}</h3>
+            <p>{text.voiceNote}</p>
+          </div>
+          <button
+            role="switch"
+            className="switch"
+            aria-checked={voiceOn}
+            aria-label={text.voice}
+            onClick={() => void talk.setVoice(!voiceOn)}
+          />
         </div>
-        <button
-          role="switch"
-          className="switch"
-          aria-checked={voiceOn}
-          aria-label="声で返事をする"
-          onClick={() => void talk.setVoice(!voiceOn)}
-        />
-      </div>
+      )}
       <div className="setting">
-        <h3>部屋の時間</h3>
-        <p>「自動」では、時刻に合わせて変わります。</p>
-        <div className="segments" role="group" aria-label="部屋の時間">
-          {SCENE_CHOICES.map(({ value, label }) => (
+        <h3>{text.roomTime}</h3>
+        <p>{text.roomTimeNote}</p>
+        <div className="segments" role="group" aria-label={text.roomTime}>
+          {SCENE_CHOICES.map((value) => (
             <button key={value} aria-pressed={scene === value} onClick={() => onScene(value)}>
-              {label}
+              {text[value]}
             </button>
           ))}
         </div>
       </div>
       <div className="setting">
-        <h3>会話の履歴</h3>
-        <p>消しても、{character.name}が覚えていることは残ります。</p>
+        <h3>{text.history}</h3>
+        <p>{text.historyNote}</p>
         <ClearHistory />
       </div>
     </Panel>

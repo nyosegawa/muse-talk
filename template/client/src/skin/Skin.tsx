@@ -5,9 +5,10 @@
 // This folder is the whole look, and the part to change for a new one. What it
 // may use of the rest is listed in skills/muse-talk/references/skin.md.
 import { useCallback, useEffect, useState } from "react";
-import { character } from "../../../server/src/talk";
+import { character, language } from "../../../server/src/talk";
 import { faceOf } from "../core/faces";
-import { talk, useTalk, type Mood } from "../core/talk";
+import { talk, useTalk } from "../core/talk";
+import { text } from "../core/text";
 import { Composer } from "./Composer";
 import { ICONS } from "./icons";
 import { LogPanel, MemoryPanel, SettingsPanel } from "./panels";
@@ -15,15 +16,9 @@ import { Room, useScene } from "./scene";
 import { Stage } from "./Stage";
 import { CSS } from "./style";
 
-const PANELS = [
-  { name: "log", label: "これまでの会話" },
-  { name: "memory", label: "覚えていること" },
-  { name: "settings", label: "設定" },
-] as const;
+const PANELS = ["log", "memory", "settings"] as const;
 
-type PanelName = (typeof PANELS)[number]["name"];
-
-const STATUS: Record<Mood, string> = { idle: "お話しできます", waiting: "考えています", speaking: "話しています" };
+type PanelName = (typeof PANELS)[number];
 
 export function Skin() {
   const state = useTalk();
@@ -37,7 +32,7 @@ export function Skin() {
   }, []);
 
   return (
-    <div className={`mt scene-${scene} ${panel ? "has-panel" : ""}`} lang="ja">
+    <div className={`mt scene-${scene} ${panel ? "has-panel" : ""}`} lang={language}>
       <style>{CSS}</style>
       <Room scene={scene} />
 
@@ -46,15 +41,15 @@ export function Skin() {
           <img src={faceOf("neutral")} alt="" />
           <div>
             <h1>{character.name}</h1>
-            <p className={`is-${state.mood}`}>{STATUS[state.mood]}</p>
+            <p className={`is-${state.mood}`}>{text[state.mood]}</p>
           </div>
         </div>
         <nav>
-          {PANELS.map(({ name, label }) => (
+          {PANELS.map((name) => (
             <button
               key={name}
               className="round glass"
-              aria-label={label}
+              aria-label={text[name]}
               aria-expanded={panel === name}
               onClick={() => setPanel(panel === name ? null : name)}
             >

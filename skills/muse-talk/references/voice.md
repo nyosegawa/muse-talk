@@ -1,5 +1,7 @@
 # Making the voice
 
+irodori-cpu and chibi-tts read Japanese only. For a character of another language there is no voice yet: skip this page.
+
 The character speaks with irodori-cpu in this VM. Its voice is a voice file that you make once and keep in
 `/home/hatch/irodori/voices/<id>.voice.gguf`. The spare voice (chibi-tts) has two voices only, `mio` and `yamato`, and
 sounds like another person; it is used only when irodori-cpu's voice is late.

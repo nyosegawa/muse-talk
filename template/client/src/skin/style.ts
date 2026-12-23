@@ -31,6 +31,8 @@ export const CSS = `
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
+.mt:lang(en), .mt:lang(es) { font-family: ui-rounded, "Nunito", system-ui, sans-serif; }
+.mt:lang(zh) { font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
 .mt.scene-evening {
   --glass: rgba(48, 24, 52, 0.5);
   --solid: #2f1b35;

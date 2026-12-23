@@ -14,7 +14,7 @@ import { defineAction, z, type ActionsModule } from "@hatch/space-sdk";
 import { asc, desc, eq } from "drizzle-orm";
 import { contracts } from "@space/privileged";
 import * as schema from "./schema";
-import { character, EMOTIONS, isEmotion, replyPrompt, warmPrompt, type Segment } from "./talk";
+import { character, EMOTIONS, hasVoice, isEmotion, replyPrompt, warmPrompt, type Segment } from "./talk";
 
 const HISTORY_TURNS = 10;
 const MEMORY_LIMIT = 40;
@@ -109,7 +109,7 @@ export const Actions = {
       try {
         const result = await ctx.agent.spawnTask(prompt, { expectsAction: "saveReply", allowParallel: true });
         dispatched = result.ok;
-        if (!result.ok) error = "Muse にタスクを渡せませんでした";
+        if (!result.ok) error = "spawnTask";
       } catch (e) {
         error = errorText(e);
       }
@@ -127,6 +127,7 @@ export const Actions = {
     request: z.object({}),
     response: z.object({ started: z.boolean() }),
     async handler(ctx) {
+      if (!hasVoice) return { started: false };
       const db = ctx.db<typeof schema>();
       const rows = await db.select().from(schema.settings);
       const saved = new Map<string, string>(rows.map((r) => [r.key, r.value]));

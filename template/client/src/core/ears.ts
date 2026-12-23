@@ -7,6 +7,7 @@
 // from the speaker would otherwise be heard as the next thing the user said.
 import { useSyncExternalStore } from "react";
 import { talk } from "./talk";
+import { text, withReason } from "./text";
 
 export type EarsState = {
   status: "off" | "loading" | "listening" | "error";
@@ -79,7 +80,7 @@ class EarsStore {
     if (this.ready) return this.ready;
     this.ready = (async () => {
       const res = await fetch(new URL("./assets/ears.worker.data", self.location.href));
-      if (!res.ok) throw new Error(`耳のプログラムを読めませんでした(${res.status})`);
+      if (!res.ok) throw new Error(`ears.worker.data: ${res.status}`);
       const code = await res.text();
       const worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })), { type: "module" });
       this.worker = worker;
@@ -95,7 +96,7 @@ class EarsStore {
             void talk.send(msg.text);
           }
         };
-        worker.onerror = (e) => reject(new Error(e.message || "耳のプログラムが止まりました"));
+        worker.onerror = (e) => reject(new Error(e.message || "ears.worker"));
         worker.postMessage({ type: "load" });
       });
     })().catch((error: unknown) => {
@@ -143,8 +144,8 @@ class EarsStore {
       const e = error as { name?: string; message?: string };
       const message =
         e.name === "NotAllowedError" || e.name === "SecurityError"
-          ? "マイクを使えませんでした。文字で話しかけてください。"
-          : `声で話しかける準備ができませんでした(${e.message ?? String(error)})`;
+          ? text.micRefused
+          : withReason(text.earsFailed, e.message ?? String(error));
       this.set({ status: "error", error: message });
     }
   }

@@ -1,63 +1,71 @@
-<p align="center"><img src="docs/images/banner.webp" alt="muse-talk" width="768"></p>
+<p align="center"><img src="docs/images/banner.en.webp" alt="muse-talk" width="768"></p>
 
-<p align="center">Muse に頼むだけで、自分のキャラクターと声で話せるスペースができます。</p>
+<p align="center">Ask Muse, and get a space where you talk with a character of your own.</p>
 
-muse-talk は、Muse のスペースのテンプレートと、それを組み立てる Muse のエージェント向けの手順書です。話しかけると、キャラクターが文ごとに表情を変えながら、声で返事をします。
+<p align="center">
+  English ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.es.md">Español</a>
+</p>
 
-<p align="center"><img src="docs/images/phones.webp" alt="昼、夕方、夜のスペース" width="768"></p>
+muse-talk is a template for a Muse space, and the instructions Muse's agent follows to build it. You say something, and the character answers, changing expression sentence by sentence.
 
-- **返事は Muse 本体が考えます。** キャラクターの性格や話し方、覚えていることを渡して、Muse のエージェントが返事を書きます。返事の文にはそれぞれ感情が付き、顔アイコンがその感情に切り替わります。
-- **顔アイコンは Muse が画像生成で作ります。** 喜び、笑い、照れ、驚き、悲しみなど10の表情を、1枚の基準の絵から作り、Muse が見て切り抜きます。
-- **声は [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) で作ります。** 自分の声の録音から作ることも、「明るく若い女性の声」のように言葉で作ることもできます。声が間に合わない文は、予備の声([chibi-tts](https://github.com/simulacra-inc/chibi-tts))で読みます。
-- **PC では文字で、Android では声でも話せます。** PC の Muse ではスペースがマイクを使えないので、文字で話しかけて声で返事を聞きます。
-- **見た目は Muse に頼んで変えられます。** 既定のガワは、時刻で昼、夕方、夜が変わる窓辺の部屋です。
+<p align="center"><img src="docs/images/languages.webp" alt="The space in English, Simplified Chinese and Spanish" width="768"></p>
 
-<p align="center"><img src="docs/images/wide.webp" alt="PC の画面" width="768"></p>
+- **Muse itself writes the replies.** It gets the character's personality, way of talking and memories. Each sentence comes with an emotion, and the face icon changes to match.
+- **Muse draws the faces.** It makes ten expressions, such as happy, laughing, shy, surprised and sad, from one base image with its image generation, then looks at them and crops them.
+- **The character speaks English, Simplified Chinese, Spanish or Japanese.** The page and the replies are in that language.
+- **Voice works in Japanese for now.** A Japanese character answers aloud with [irodori-cpu](https://github.com/nyosegawa/irodori-cpu), in a voice made from your own recording or from a description, and you can talk to it by voice in the Android app. In the other languages you type, and the reply comes as text.
+- **Ask Muse to change the look.** The default is a room by a window that turns from day to evening to night with the clock.
 
-## 使い方
+<p align="center"><img src="docs/images/wide.webp" alt="The space on a PC" width="768"></p>
 
-Muse に次のように頼みます。最初に clone か pull を頼むのは、Muse が GitHub のページを古いキャッシュで読むことがあるからです。
+## How to use it
 
-```text
-https://github.com/nyosegawa/muse-talk を clone して(あれば pull して)、skills/muse-talk/SKILL.md に従って、わたしの話し相手のスペースを作って。
-名前はハル。見た目はこの画像の子。明るくて少しおっちょこちょい。声は明るく若い女性の声で。
-```
-
-キャラクターの絵を添付すると、その絵をもとに顔アイコンを作ります。サンプルのキャラクターの逆瀬川ちゃんで試すときは、「サンプルの逆瀬川ちゃんで」と頼みます。
-
-Muse は、irodori-cpu とモデル(約 1.7 GB)を入れ、顔アイコンを作って見せ、声の候補を聞かせて選んでもらい、スペースを作ります。あとから次のように頼めます。
-
-- 「ハルの見た目をもっと和風にして」「背景を海辺にして」
-- 「照れた顔を作り直して」
-- 「声をもう少し落ち着いた感じにして」
-- 「ハルに、わたしの誕生日は5月3日だって覚えておいてもらって」
-
-他人の声を、本人の同意なくまねることはできません(Irodori-TTS のライセンス)。
-
-## しくみ
+Ask Muse like this. It clones or pulls first because Muse may read GitHub pages from an old cache.
 
 ```text
-ページ ──talk──▶ spawnTask ──▶ Muse のエージェント(キャラクターとして返事を書く)
-  ▲                               │ 1. saveReply: 文と感情
-  │                               │ 2. speak-reply.py: irodori-cpu serve で文ごとに音声を作り、
-  │                               │    スペースのフォルダーの shared/voice/ に置く
-  └── ポーリング ◀────────────────┘
-      文ごとに readVoice で音声を読み、顔を切り替えて再生する。間に合わない文は chibiSpeak で読む
+Clone https://github.com/nyosegawa/muse-talk (pull if it is already there), follow skills/muse-talk/SKILL.md, and make me a space to talk with a character.
+Their name is Hal. They look like the attached picture. Cheerful and a little clumsy. They speak English.
 ```
 
-irodori-cpu は、返事を書くエージェントと同じ VM で動きます。VM が再起動すると止まるので、しばらく話していないスペースを開いたときに、声の準備を先に始めます。
+Attach a picture of your character, and the faces are made from it. To try the sample character, say "use the sample character, Sakasegawa".
 
-## ファイル
+Muse makes the faces, shows them to you and builds the space. For a Japanese character it also installs irodori-cpu and its model (about 1.7 GB) and lets you choose a voice.
 
-| パス | 中身 |
+Later you can ask for things like these:
+
+- "Make the background a seaside."
+- "Redo the shy face."
+- "Have Hal remember that my birthday is May 3."
+
+You may not imitate another person's voice without their consent (the license of Irodori-TTS).
+
+## How it works
+
+```text
+page ──talk──▶ spawnTask ──▶ Muse's agent (writes the reply as the character)
+  ▲                            │ 1. saveReply: sentences and emotions
+  │                            │ 2. speak-reply.py (Japanese only): makes each sentence's voice with
+  │                            │    irodori-cpu serve, in shared/voice/ of the space's folder
+  └── polling ◀────────────────┘
+      changes the face and plays the voice sentence by sentence
+```
+
+In Japanese, a sentence whose voice is late is read in a spare voice, [chibi-tts](https://github.com/simulacra-inc/chibi-tts). irodori-cpu runs in the same VM as the agent and stops when the VM restarts, so opening the space after a while starts it again.
+
+## Files
+
+| Path | What it is |
 |---|---|
-| `skills/muse-talk/` | Muse のエージェントが読む手順書。顔、声、スペース、ガワの手順は `references/` |
-| `template/` | スペースのテンプレート。`client/src/core/` が会話と声とマイク、`client/src/skin/` がガワ |
-| `scripts/speak-reply.py` | エージェントが返事の音声を作るスクリプト |
-| `scripts/fetch-chibi.py` | 予備の声のモデルをスペースのフォルダーに置くスクリプト |
-| `scripts/faces.py` | 顔アイコンを切り抜くスクリプト。範囲を読む目盛りを描くことと、渡された範囲で切り抜くことだけをする |
-| `examples/sakasegawa/` | サンプルのキャラクター、逆瀬川ちゃんの顔アイコンと作り方 |
+| `skills/muse-talk/` | The instructions Muse's agent reads. `references/` covers the faces, the voice, the space and the look |
+| `template/` | The space's template. `client/src/core/` is the conversation, voice, microphone and the page's words; `client/src/skin/` is the look |
+| `scripts/speak-reply.py` | Makes a reply's voice |
+| `scripts/fetch-chibi.py` | Puts the spare voice's models in the space's folder |
+| `scripts/faces.py` | Crops the face icons: draws a grid to read positions from, and crops where it is told |
+| `examples/sakasegawa/` | The sample character, Sakasegawa: her face icons and how they were made (in Japanese) |
 
-## ライセンス
+## License
 
-コードは Apache License 2.0 です([LICENSE](LICENSE))。irodori-cpu のモデル(Irodori-TTS)、chibi-tts と chibi-asr のモデルには、それぞれのライセンスがあります。
+The code is under the Apache License 2.0 ([LICENSE](LICENSE)). The models of irodori-cpu (Irodori-TTS), chibi-tts and chibi-asr have licenses of their own.

@@ -6,10 +6,10 @@
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import { useState, type FormEvent, type ReactNode } from "react";
 import type { Actions } from "../../../server/src/actions";
-import { character } from "../../../server/src/talk";
 import { ears, useEars, type EarsState } from "../core/ears";
 import { micSupport } from "../core/input";
 import { talk, type TalkState } from "../core/talk";
+import { text } from "../core/text";
 import { ICONS } from "./icons";
 
 const FIELDS = actionFields<typeof Actions>();
@@ -21,7 +21,7 @@ function message(state: TalkState, hearing: EarsState): ReactNode {
     return (
       <button className="button primary" onClick={() => void talk.unlock()}>
         {ICONS.play}
-        タップして声を聞く
+        {text.tapToHear}
       </button>
     );
   }
@@ -34,9 +34,9 @@ function message(state: TalkState, hearing: EarsState): ReactNode {
   if (hearing.status === "error") return <p className="note">{hearing.error}</p>;
   if (hearing.status === "loading") {
     const percent = Math.round(hearing.progress * 100);
-    return <p className="note">聞く準備をしています{percent > 0 && percent < 100 ? ` ${percent}%` : ""}</p>;
+    return <p className="note">{text.preparingEars}{percent > 0 && percent < 100 ? ` ${percent}%` : ""}</p>;
   }
-  if (state.voiceSource === "chibi") return <p className="note">いまは予備の声で話しています</p>;
+  if (state.voiceSource === "chibi") return <p className="note">{text.spareVoice}</p>;
   return null;
 }
 
@@ -65,11 +65,11 @@ export function Composer({ state }: { state: TalkState }) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            // The Enter that settles a Japanese conversion does not send.
+            // The Enter that settles a Japanese or Chinese conversion does not send.
             if (e.key === "Enter" && e.nativeEvent.isComposing) e.preventDefault();
           }}
-          placeholder={hearing.status === "listening" ? "聞いています" : `${character.name}に話しかける`}
-          aria-label={`${character.name}に話しかける`}
+          placeholder={hearing.status === "listening" ? text.listening : text.talkTo}
+          aria-label={text.talkTo}
           enterKeyHint="send"
           autoComplete="off"
         />
@@ -77,7 +77,7 @@ export function Composer({ state }: { state: TalkState }) {
           <button
             type="button"
             className={`round mic is-${hearing.status}`}
-            aria-label={micOn ? "声で話すのをやめる" : "声で話しかける"}
+            aria-label={micOn ? text.micStop : text.micStart}
             aria-pressed={micOn}
             onClick={() => (micOn ? ears.stop() : void ears.start())}
           >
@@ -85,11 +85,11 @@ export function Composer({ state }: { state: TalkState }) {
           </button>
         )}
         {canStop ? (
-          <button key="stop" type="button" className="round act" aria-label="話すのを止める" onClick={() => talk.stop()}>
+          <button key="stop" type="button" className="round act" aria-label={text.stopSpeaking} onClick={() => talk.stop()}>
             {ICONS.stop}
           </button>
         ) : (
-          <button key="send" type="submit" className="round act" aria-label="送る" disabled={!hasDraft || state.mood === "waiting"}>
+          <button key="send" type="submit" className="round act" aria-label={text.send} disabled={!hasDraft || state.mood === "waiting"}>
             {ICONS.send}
           </button>
         )}
