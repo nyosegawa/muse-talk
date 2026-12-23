@@ -9,6 +9,8 @@
   <a href="README.es.md">Español</a>
 </p>
 
+<p align="center">作った人: <a href="https://x.com/gyakuse">@gyakuse</a></p>
+
 muse-talk は、Muse のスペースのテンプレートと、それを組み立てる Muse のエージェント向けの手順書です。話しかけると、キャラクターが文ごとに表情を変えながら、声で返事をします。
 
 <p align="center"><img src="docs/images/phones.webp" alt="昼、夕方、夜のスペース" width="768"></p>

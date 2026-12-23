@@ -9,6 +9,8 @@
   Español
 </p>
 
+<p align="center">Creado por <a href="https://x.com/gyakuse">@gyakuse</a></p>
+
 muse-talk es una plantilla para un espacio de Muse, junto con las instrucciones que sigue el agente de Muse para crearlo. Dices algo y el personaje responde, cambiando de expresión en cada frase.
 
 <p align="center"><img src="docs/images/languages.webp" alt="El espacio en inglés, japonés, chino simplificado y español" width="768"></p>

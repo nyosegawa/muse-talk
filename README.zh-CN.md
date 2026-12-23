@@ -9,6 +9,8 @@
   <a href="README.es.md">Español</a>
 </p>
 
+<p align="center">作者：<a href="https://x.com/gyakuse">@gyakuse</a></p>
+
 muse-talk 是 Muse 空间的模板，也是 Muse 的智能体搭建它时遵循的说明。你说一句话，角色就会回答，表情会随每句话变化。
 
 <p align="center"><img src="docs/images/languages.webp" alt="英语、日语、简体中文和西班牙语的空间" width="768"></p>

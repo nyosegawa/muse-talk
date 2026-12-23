@@ -9,6 +9,8 @@
   <a href="README.es.md">Español</a>
 </p>
 
+<p align="center">Made by <a href="https://x.com/gyakuse">@gyakuse</a></p>
+
 muse-talk is a template for a Muse space, and the instructions Muse's agent follows to build it. You say something, and the character answers, changing expression sentence by sentence.
 
 <p align="center"><img src="docs/images/languages.webp" alt="The space in English, Japanese, Simplified Chinese and Spanish" width="768"></p>
