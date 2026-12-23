@@ -11,7 +11,7 @@
 
 muse-talk is a template for a Muse space, and the instructions Muse's agent follows to build it. You say something, and the character answers, changing expression sentence by sentence.
 
-<p align="center"><img src="docs/images/languages.webp" alt="The space in English, Simplified Chinese and Spanish" width="768"></p>
+<p align="center"><img src="docs/images/languages.webp" alt="The space in English, Japanese, Simplified Chinese and Spanish" width="768"></p>
 
 - **Muse itself writes the replies.** It gets the character's personality, way of talking and memories. Each sentence comes with an emotion, and the face icon changes to match.
 - **Muse draws the faces.** It makes ten expressions, such as happy, laughing, shy, surprised and sad, from one base image with its image generation, then looks at them and crops them.

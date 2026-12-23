@@ -11,7 +11,7 @@
 
 muse-talk 是 Muse 空间的模板，也是 Muse 的智能体搭建它时遵循的说明。你说一句话，角色就会回答，表情会随每句话变化。
 
-<p align="center"><img src="docs/images/languages.webp" alt="英语、简体中文和西班牙语的空间" width="768"></p>
+<p align="center"><img src="docs/images/languages.webp" alt="英语、日语、简体中文和西班牙语的空间" width="768"></p>
 
 - **回复由 Muse 自己来写。** 它会拿到角色的性格、说话方式和记住的事。每句话都带有一种情绪，头像会切换成对应的表情。
 - **表情由 Muse 绘制。** 它用图像生成，从一张基准图做出开心、大笑、害羞、惊讶、难过等十种表情，再自己看图裁剪。

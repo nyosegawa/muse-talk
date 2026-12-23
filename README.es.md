@@ -11,7 +11,7 @@
 
 muse-talk es una plantilla para un espacio de Muse, junto con las instrucciones que sigue el agente de Muse para crearlo. Dices algo y el personaje responde, cambiando de expresión en cada frase.
 
-<p align="center"><img src="docs/images/languages.webp" alt="El espacio en inglés, chino simplificado y español" width="768"></p>
+<p align="center"><img src="docs/images/languages.webp" alt="El espacio en inglés, japonés, chino simplificado y español" width="768"></p>
 
 - **Las respuestas las escribe Muse.** Recibe la personalidad, la forma de hablar y los recuerdos del personaje. Cada frase lleva una emoción y la cara cambia con ella.
 - **Muse dibuja las caras.** Con su generación de imágenes crea diez expresiones a partir de una imagen base (alegría, risa, timidez, sorpresa, tristeza y otras), las mira y las recorta.
