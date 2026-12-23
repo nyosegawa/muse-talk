@@ -1,4 +1,4 @@
-// The ears: chibi-asr in a worker, listening to the microphone.
+// The ears for Japanese: chibi-asr in a worker, listening to the microphone.
 //
 // The space's page may ship one JS bundle only, so client/build.mjs bundles
 // this worker separately into dist/assets/ears.worker.data, with chibi-asr's
@@ -9,7 +9,7 @@
 // chibi-runtime's Listener ends an utterance where the speaker pauses, by the
 // level of the audio, so no separate voice activity detector is needed.
 //
-// In:  {type:"load"}                  fetch the model and get ready
+// In:  {type:"load", assets}          fetch the model and get ready
 //      {type:"port", port}            the microphone's 16 kHz samples arrive here
 //      {type:"mute", value}           while the character speaks: drop audio, forget the utterance
 // Out: {type:"progress", fraction} {type:"ready"} {type:"partial", text}

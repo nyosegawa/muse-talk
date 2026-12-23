@@ -9,11 +9,14 @@
   "greeting": "おかえり！今日はどんな一日だった？",
   "voice": {
     "irodori": {
-      "voiceFile": "/home/hatch/irodori/voices/sakasegawa.voice.gguf",
+      "voiceFile": "/home/hatch/muse-talk/examples/sakasegawa/voice.gguf",
       "model": "irodori-tts-v5-mf"
     },
     "chibi": {
       "voice": "mio"
+    },
+    "koneko": {
+      "voiceFile": "/home/hatch/muse-talk/examples/sakasegawa/voice.json"
     },
     "styleByEmotion": {
       "happy": "嬉しそうに明るく",

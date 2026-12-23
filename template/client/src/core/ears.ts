@@ -1,7 +1,9 @@
-// Talking by voice, on screens where the microphone works (the Android app).
+// Talking by voice, on screens where the microphone works (the Android and iPhone apps).
 //
 // The microphone runs in a 16 kHz AudioContext; an AudioWorklet passes its
-// samples straight to the ears worker (./ears.worker.ts) over a MessagePort.
+// samples straight to the ears worker (./ears.worker.ts, or
+// ./ears.moonshine.worker.ts for a character who does not speak Japanese) over
+// a MessagePort.
 // When the worker hears the end of an utterance, the text goes to talk.send().
 // While the character is thinking or speaking, the ears are muted: her voice
 // from the speaker would otherwise be heard as the next thing the user said.
@@ -79,7 +81,8 @@ class EarsStore {
   private async startWorker(): Promise<void> {
     if (this.ready) return this.ready;
     this.ready = (async () => {
-      const res = await fetch(new URL("./assets/ears.worker.data", self.location.href));
+      const assets = new URL("./assets/", self.location.href).href;
+      const res = await fetch(`${assets}ears.worker.data`);
       if (!res.ok) throw new Error(`ears.worker.data: ${res.status}`);
       const code = await res.text();
       const worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })), { type: "module" });
@@ -97,7 +100,7 @@ class EarsStore {
           }
         };
         worker.onerror = (e) => reject(new Error(e.message || "ears.worker"));
-        worker.postMessage({ type: "load" });
+        worker.postMessage({ type: "load", assets });
       });
     })().catch((error: unknown) => {
       this.ready = null;

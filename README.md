@@ -19,7 +19,7 @@ muse-talk is a template for a Muse space, and the instructions Muse's agent foll
 - **Muse itself writes the replies.** It gets the character's personality, way of talking and memories. Each sentence comes with an emotion, and the face icon changes to match.
 - **Muse draws the faces.** It makes ten expressions, such as happy, laughing, shy, surprised and sad, from one base image with its image generation, then looks at them and crops them.
 - **The character speaks English, Simplified Chinese, Korean, Spanish or Japanese.** The page and the replies are in that language.
-- **Voice works in Japanese for now.** A Japanese character answers aloud with [irodori-cpu](https://github.com/nyosegawa/irodori-cpu), in a voice made from your own recording or from a description, and you can talk to it by voice in the Android app. In the other languages you type, and the reply comes as text.
+- **You can hear the character, and talk to them by voice.** The voice is made from your own recording or from a description, with [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) for Japanese and [koneko-cpu](https://github.com/nyosegawa/koneko-cpu) for the other languages. In the Android and iPhone apps you can also speak to the character. On a PC, Muse gives a space no microphone, so you type and listen.
 - **Ask Muse to change the look.** The default is a room by a window that turns from day to evening to night with the clock.
 
 <p align="center"><img src="docs/images/wide.en.webp" alt="The space on a PC" width="768"></p>
@@ -35,7 +35,7 @@ Their name is Hal. They look like the attached picture. Cheerful and a little cl
 
 Attach a picture of your character, and the faces are made from it. To try the sample character, say "use the sample character, Sakasegawa".
 
-Muse makes the faces, shows them to you and builds the space. For a Japanese character it also installs irodori-cpu and its model (about 1.7 GB) and lets you choose a voice.
+Muse makes the faces, shows them to you, lets you choose a voice and builds the space. It also installs what speaks: irodori-cpu for a Japanese character (about 1.7 GB with its model), koneko-cpu for the others (about 1.3 GB).
 
 Later you can ask for things like these:
 
@@ -43,20 +43,20 @@ Later you can ask for things like these:
 - "Redo the shy face."
 - "Have Hal remember that my birthday is May 3."
 
-You may not imitate another person's voice without their consent (the license of Irodori-TTS).
+You may not imitate another person's voice without their consent (the licenses of the voice models).
 
 ## How it works
 
 ```text
 page ──talk──▶ spawnTask ──▶ Muse's agent (writes the reply as the character)
   ▲                            │ 1. saveReply: sentences and emotions
-  │                            │ 2. speak-reply.py (Japanese only): makes each sentence's voice with
-  │                            │    irodori-cpu serve, in shared/voice/ of the space's folder
+  │                            │ 2. speak-reply.py: makes each sentence's voice with irodori-cpu
+  │                            │    or koneko-cpu, in shared/voice/ of the space's folder
   └── polling ◀────────────────┘
       changes the face and plays the voice sentence by sentence
 ```
 
-In Japanese, a sentence whose voice is late is read in a spare voice, [chibi-tts](https://github.com/simulacra-inc/chibi-tts). irodori-cpu runs in the same VM as the agent and stops when the VM restarts, so opening the space after a while starts it again.
+The voice runs in the same VM as the agent and stops when the VM restarts, so opening the space after a while starts it again. In Japanese, a sentence whose voice is late is read in a spare voice, [chibi-tts](https://github.com/simulacra-inc/chibi-tts). In the other languages it is shown first and spoken when the voice comes. Your speech is turned into text in your browser, by [chibi-asr](https://github.com/simulacra-inc/chibi-asr) or [Moonshine](https://github.com/moonshine-ai/moonshine); the first use downloads 18 to 76 MB.
 
 ## Files
 
@@ -66,11 +66,12 @@ In Japanese, a sentence whose voice is late is read in a spare voice, [chibi-tts
 | `template/` | The space's template. `client/src/core/` is the conversation, voice, microphone and the page's words; `client/src/skin/` is the look |
 | `scripts/speak-reply.py` | Makes a reply's voice |
 | `scripts/fetch-chibi.py` | Puts the spare voice's models in the space's folder |
+| `scripts/fetch-koneko.py` | Installs koneko-cpu and its model |
 | `scripts/faces.py` | Crops the face icons: draws a grid to read positions from, and crops where it is told |
-| `examples/sakasegawa/` | The sample character, Sakasegawa: her face icons and how they were made (in Japanese) |
+| `examples/sakasegawa/` | The sample character, Sakasegawa: her face icons and voice, and how they were made (in Japanese) |
 
 ## License
 
 This is an unofficial project. It is not affiliated with, endorsed by or supported by Meta. Muse is a product of Meta.
 
-The code is under the Apache License 2.0 ([LICENSE](LICENSE)). The models of irodori-cpu (Irodori-TTS), chibi-tts and chibi-asr have licenses of their own.
+The code is under the Apache License 2.0 ([LICENSE](LICENSE)). The models are downloaded separately and have licenses of their own: irodori-cpu's (Irodori-TTS), koneko-cpu's (Kitten-TTS 2), chibi-tts, chibi-asr and Moonshine. Two of them set conditions for commercial use: [Kitten-TTS 2](https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md), and the Korean model of Moonshine, under the [Moonshine Community License](https://github.com/moonshine-ai/moonshine/blob/main/LICENSE).

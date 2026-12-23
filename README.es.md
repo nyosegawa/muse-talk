@@ -19,7 +19,7 @@ muse-talk es una plantilla para un espacio de Muse, junto con las instrucciones 
 - **Las respuestas las escribe Muse.** Recibe la personalidad, la forma de hablar y los recuerdos del personaje. Cada frase lleva una emoción y la cara cambia con ella.
 - **Muse dibuja las caras.** Con su generación de imágenes crea diez expresiones a partir de una imagen base (alegría, risa, timidez, sorpresa, tristeza y otras), las mira y las recorta.
 - **El personaje habla español, inglés, chino simplificado, coreano o japonés.** La página y las respuestas están en ese idioma.
-- **Por ahora, la voz solo funciona en japonés.** Un personaje japonés responde en voz alta con [irodori-cpu](https://github.com/nyosegawa/irodori-cpu), con una voz creada a partir de tu propia grabación o de una descripción, y en la app de Android puedes hablarle por voz. En los demás idiomas escribes y la respuesta llega como texto.
+- **Oyes al personaje y puedes hablarle por voz.** La voz se crea a partir de tu propia grabación o de una descripción, con [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) para el japonés y [koneko-cpu](https://github.com/nyosegawa/koneko-cpu) para los demás idiomas. En las apps de Android y iPhone también puedes hablarle. En un PC, Muse no deja que un espacio use el micrófono, así que escribes y escuchas la respuesta.
 - **Pídele a Muse que cambie el aspecto.** El predeterminado es una habitación junto a una ventana que pasa del día a la tarde y a la noche según la hora.
 
 <p align="center"><img src="docs/images/wide.es.webp" alt="El espacio en un PC" width="768"></p>
@@ -35,7 +35,7 @@ Se llama Hal. Su aspecto es el de la imagen adjunta. Es alegre y un poco torpe. 
 
 Si adjuntas una imagen de tu personaje, las caras se crean a partir de ella. Para probar el personaje de ejemplo, di «usa el personaje de ejemplo, Sakasegawa».
 
-Muse crea las caras, te las enseña y construye el espacio. Si el personaje es japonés, también instala irodori-cpu y su modelo (unos 1,7 GB) y te deja elegir la voz.
+Muse crea las caras, te las enseña, te deja elegir la voz y construye el espacio. También instala lo que habla: irodori-cpu para un personaje japonés (unos 1,7 GB con su modelo) y koneko-cpu para los demás (unos 1,3 GB).
 
 Después puedes pedir cosas como estas:
 
@@ -43,14 +43,16 @@ Después puedes pedir cosas como estas:
 - «Rehaz la cara de timidez».
 - «Que Hal recuerde que mi cumpleaños es el 3 de mayo».
 
-No se puede imitar la voz de otra persona sin su consentimiento (licencia de Irodori-TTS).
+No se puede imitar la voz de otra persona sin su consentimiento (licencias de los modelos de voz).
 
 ## Cómo funciona
 
 1. La página pasa lo que dices al agente de Muse con `spawnTask`.
 2. El agente escribe la respuesta como el personaje y envía las frases y sus emociones con `saveReply`.
-3. Si el personaje es japonés, crea la voz de cada frase con `speak-reply.py` e irodori-cpu.
-4. La página cambia la cara y muestra cada frase, con su voz si la tiene.
+3. Después crea la voz de cada frase con `speak-reply.py`: irodori-cpu para el japonés y koneko-cpu para los demás idiomas.
+4. La página cambia la cara y dice cada frase. Si la voz se retrasa, en japonés la lee una voz de reserva (chibi-tts) y en los demás idiomas aparece primero el texto.
+
+Lo que dices se convierte en texto dentro del navegador, con chibi-asr para el japonés y [Moonshine](https://github.com/moonshine-ai/moonshine) para los demás idiomas. La primera vez se descargan entre 18 y 76 MB.
 
 ## Archivos
 
@@ -60,11 +62,12 @@ No se puede imitar la voz de otra persona sin su consentimiento (licencia de Iro
 | `template/` | La plantilla del espacio. `client/src/core/` es la conversación, la voz, el micrófono y los textos de la página; `client/src/skin/` es el aspecto |
 | `scripts/speak-reply.py` | Crea la voz de una respuesta |
 | `scripts/fetch-chibi.py` | Pone los modelos de la voz de reserva en la carpeta del espacio |
+| `scripts/fetch-koneko.py` | Instala koneko-cpu y su modelo |
 | `scripts/faces.py` | Recorta las caras: dibuja una cuadrícula para leer posiciones y recorta donde se le indica |
-| `examples/sakasegawa/` | El personaje de ejemplo, Sakasegawa: sus caras y cómo se hicieron (en japonés) |
+| `examples/sakasegawa/` | El personaje de ejemplo, Sakasegawa: sus caras, su voz y cómo se hicieron (en japonés) |
 
 ## Licencia
 
 Este es un proyecto no oficial. No está afiliado a Meta ni cuenta con su respaldo o soporte. Muse es un producto de Meta.
 
-El código está bajo la Apache License 2.0 ([LICENSE](LICENSE)). Los modelos de irodori-cpu (Irodori-TTS), chibi-tts y chibi-asr tienen sus propias licencias.
+El código está bajo la Apache License 2.0 ([LICENSE](LICENSE)). Los modelos se descargan aparte y tienen sus propias licencias: los de irodori-cpu (Irodori-TTS), koneko-cpu (Kitten-TTS 2), chibi-tts, chibi-asr y Moonshine. [Kitten-TTS 2](https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md) y el modelo coreano de Moonshine ([Moonshine Community License](https://github.com/moonshine-ai/moonshine/blob/main/LICENSE)) ponen condiciones al uso comercial.

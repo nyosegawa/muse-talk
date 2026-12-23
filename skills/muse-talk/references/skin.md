@@ -20,7 +20,7 @@ A change of colors needs only the tokens in `style.ts`; another background only 
 
 | Import | Gives |
 |---|---|
-| `useTalk()` from `../core/talk` | `mood` (`idle`, `waiting`, `speaking`), `emotion`, `line` (the sentence being said), `turns` (the history), `speakingTurn`, `voiceSource` (`irodori`, `chibi`, `text`), `notice` (what went wrong), `needsTap`, `voiceOn`, `loaded` |
+| `useTalk()` from `../core/talk` | `mood` (`idle`, `waiting`, `speaking`), `emotion`, `line` (the sentence being said), `turns` (the history), `speakingTurn`, `voiceSource` (`irodori`, `koneko`, `chibi`, `text`; null while the voice is awaited), `notice` (what went wrong), `needsTap`, `voiceOn`, `loaded` |
 | `talk` from `../core/talk` | `load()`, `send(text)`, `stop()`, `replay(turnId)`, `unlock()`, `setVoice(on)`, `clearHistory()` |
 | `audioLevel()` from `../core/talk` | how loud the voice is now, 0 to about 1; read it every frame to move with the voice |
 | `EMOTIONS` from `../core/talk`, `faceOf(emotion)` from `../core/faces` | the ten emotions, and the face image for each |
@@ -28,7 +28,7 @@ A change of colors needs only the tokens in `style.ts`; another background only 
 | `micSupport()` from `../core/input` | whether this screen can use a microphone at all |
 | `character` from `../../../server/src/talk` | the name, greeting and the rest of `character.json` |
 | `text` from `../core/text` | the page's words in the character's language |
-| `hasVoice`, `language`, `joinSentences()` from `../../../server/src/talk` | whether the language has a voice, the language, and a reply's sentences as one text |
+| `hasVoice`, `language`, `joinSentences()` from `../../../server/src/talk` | whether the character has a voice, the language, and a reply's sentences as one text |
 | `api` from `../api` | `listMemories`, `forget`, and the other actions |
 
 The skin must call `talk.load()` once when it mounts, call `talk.send()` (or `talk.unlock()`) from a tap or key press so

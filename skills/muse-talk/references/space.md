@@ -24,8 +24,8 @@ Keep the scaffold's `main.tsx`, `api.ts`, `theme.css`, `index.html` and `spaceTa
 
 ## 2. What the scaffold needs added
 
-- `package.json`: add `"chibi-runtime": "0.4.0"` to `dependencies`. (It may be recorded as a `file:` path; either works.)
-  After installing, check that `<space>/node_modules/chibi-runtime/js/tts.mjs` exists: the handler imports it from
+- `package.json`: add `"chibi-runtime": "0.4.0"` and `"onnxruntime-web": "1.31.1"` to `dependencies`, whatever the
+  language. (They may be recorded as `file:` paths; either works.) After installing, check that `<space>/node_modules/chibi-runtime/js/tts.mjs` exists: the handler imports it from
   there by file URL, because bundling chibi-runtime into `server/dist` loses its wasm.
 - A type declaration for images, if the scaffold has none, e.g. in `client/src/globals.d.ts`:
   `declare module "*.webp" { const src: string; export default src; }`
@@ -40,11 +40,9 @@ task runs `speak-reply.py --config <space>/server/src/character.json`, and the s
 
 ## 4. Folders and models the handler reads
 
-Japanese only; skip this for another language.
-
 ```sh
 mkdir -p <space>/shared/voice
-python3 /home/hatch/muse-talk/scripts/fetch-chibi.py <space>
+python3 /home/hatch/muse-talk/scripts/fetch-chibi.py <space>   # Japanese only
 ```
 
 `fetch-chibi.py` puts chibi-tts's models (10 MB) in `<space>/voice/chibi/`. Without them the spare voice still works,
@@ -59,7 +57,8 @@ Rules the build has enforced on Muse, which the template already follows; keep t
 - Every `<input>` carries the SDK's field props: `{...FIELDS.talk.text}` with
   `const FIELDS = actionFields<typeof Actions>()` from `@hatch/space-sdk/fields` (imported `with { type: "macro" }`).
 - `client/build.mjs` bundles the ears worker into `dist/assets/ears.worker.data` after the SDK's own build: the page may
-  ship one JS bundle only.
+  ship one JS bundle only. For another language than Japanese it also writes `ears.wasm.data` (3.8 MB) beside it. It
+  picks by `language` in `character.json`, so rebuild after changing that.
 - Actions that the agent calls (`saveReply`, `remember`, `voiceReady`) do not call `ctx.invalidateQueries()`: the host
   would reload the page as each reply lands. The page polls instead.
 

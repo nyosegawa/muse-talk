@@ -43,8 +43,9 @@ export type TalkState = {
   voiceOn: boolean;
 };
 
-const FIRST_WAIT = 10_000; // ms for the first sentence's voice, from the reply's arrival
+const FIRST_WAIT = language === "ja" ? 10_000 : 25_000; // ms for the first sentence's voice, from the reply's arrival
 const NEXT_WAIT = 8_000; // ms for each later sentence's
+const SHOW_AFTER = 1_500; // ms without the voice until the sentence is shown ahead of it
 const REPLAY_WAIT = 1_500; // ms when saying an old reply again: its files are there or gone
 const POLL_REPLY = 1_000;
 const REPLY_TIMEOUT = 120_000;
@@ -226,21 +227,25 @@ class TalkStore {
 
     let next = fetch(0, firstWait);
     for (const [index, segment] of segments.entries()) {
+      const show = (source: VoiceSource | null) =>
+        this.set({
+          mood: "speaking",
+          emotion: segment.emotion,
+          line: segment.text,
+          speakingTurn: turn.id,
+          voiceSource: source,
+          notice: null,
+        });
+      const early = setTimeout(() => live() && show(null), SHOW_AFTER);
       const voice = await next;
+      clearTimeout(early);
       if (!live()) return;
       // The next sentence's voice is fetched while this one plays.
       next = index + 1 < segments.length ? fetch(index + 1, NEXT_WAIT) : null;
       if (voice?.buffer && !audioReady()) await this.tap();
       if (!live()) return;
       const buffer = this.state.voiceOn ? (voice?.buffer ?? null) : null;
-      this.set({
-        mood: "speaking",
-        emotion: segment.emotion,
-        line: segment.text,
-        speakingTurn: turn.id,
-        voiceSource: buffer ? (voice?.source ?? null) : "text",
-        notice: null,
-      });
+      show(buffer ? (voice?.source ?? null) : "text");
       await (buffer ? playBuffer(buffer) : sleep(readingTime(segment.text)));
       if (!live()) return;
     }

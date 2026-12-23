@@ -33,8 +33,11 @@ export type Language = "ja" | "en" | "zh-Hans" | "es" | "ko";
 /** The language the character speaks and the page is written in. A character.json without it is Japanese. */
 export const language: Language = ((character as { language?: string }).language ?? "ja") as Language;
 
-/** Whether there is a voice for the language: irodori-cpu and chibi-tts read Japanese only. */
-export const hasVoice = language === "ja";
+/** What speaks: irodori-cpu reads Japanese only, and koneko-cpu the other languages. */
+export const engine = language === "ja" ? "irodori" : "koneko";
+
+/** Whether the character answers aloud. One made before koneko-cpu came has no voice for it. */
+export const hasVoice = engine in character.voice;
 
 /** The sentences of a reply as one text. */
 export function joinSentences(segments: { text: string }[]): string {
@@ -53,10 +56,18 @@ export function voiceFileName(turnId: number, index: number): string {
 /** The task that gets the voice ready before the user speaks (warmVoice). */
 export function warmPrompt(): string {
   const c = character;
+  const setup = `python3 ${c.install.repoDir}/scripts/speak-reply.py --config ${c.install.spaceDir}/server/src/character.json --setup`;
+  if (language !== "ja") {
+    return `The Muse space "${c.title}" was opened. So that ${c.name} can answer aloud at once, do only the two things below. Do not report to the user.
+
+1. Run this command once:
+   ${setup}
+2. Call this space's voiceReady action with { "ok": true }, or with { "ok": false } if the command failed.`;
+  }
   return `Muse のスペース「${c.title}」が開かれました。${c.name}がすぐ声で返事できるように、次の2つだけを行ってください。ユーザーへの報告は要りません。
 
 1. 次のコマンドを1回だけ実行する。
-   python3 ${c.install.repoDir}/scripts/speak-reply.py --config ${c.install.spaceDir}/server/src/character.json --setup
+   ${setup}
 2. このスペースの voiceReady アクションを { "ok": true } で呼ぶ。コマンドが失敗したときは { "ok": false } で呼ぶ。`;
 }
 
@@ -85,7 +96,7 @@ export function replyPrompt(args: {
     .join("\n") || none;
   const memories = args.memories.length ? args.memories.map((m) => `- ${quote(m)}`).join("\n") : none;
 
-  if (language !== "ja") return replyPromptIn(LANGUAGE_NAMES[language], { ...args, history, memories });
+  if (language !== "ja") return replyPromptIn(LANGUAGE_NAMES[language], { ...args, history, memories, speak });
 
   return `あなたは、Muse のスペース「${c.title}」のキャラクター「${c.name}」として、ユーザーへの返事を1つ作ります。返事と声が届くまでの時間をユーザーが待っているので、下の3つだけを、この順に、間を空けずに行ってください。調べ物やほかの作業はしません。
 
@@ -114,13 +125,16 @@ ${c.userName}: ${quote(args.userText)}
 調べ物や作業を頼まれたときは、ここでは引き受けず、「Muse のチャットで頼んでね」と返事の中で伝えてください。`;
 }
 
-/** replyPrompt for a character who speaks another language than Japanese. It has no step for the voice. */
+/** replyPrompt for a character who speaks another language than Japanese. */
 function replyPromptIn(
   languageName: string,
-  args: { turnId: number; userText: string; history: string; memories: string },
+  args: { turnId: number; userText: string; history: string; memories: string; speak: string },
 ): string {
   const c = character;
-  return `You are answering the user once, as the character "${c.name}" of the Muse space "${c.title}". The user is waiting, so do only the two things below, in this order and without pausing. Do no research and no other work.
+  const aloud = `
+2. Speak the same sentences: run this command once, with one --seg 'emotion:sentence' for each, in order, in single quotes (write an apostrophe inside a sentence as ’). Do not run it again if it fails.
+   ${args.speak} --seg 'happy:First sentence.' --seg 'neutral:Second sentence.'`;
+  return `You are answering the user once, as the character "${c.name}" of the Muse space "${c.title}". The user is waiting, so do only the ${hasVoice ? "three" : "two"} things below, in this order and without pausing. Do no research and no other work.
 
 ## Character
 - Name: ${c.name}
@@ -139,8 +153,8 @@ ${args.history}
 ${c.userName}: ${quote(args.userText)}
 
 ## What to do
-1. Write a reply of one to three sentences as ${c.name}, in ${languageName}, and call this space's saveReply action with { "turnId": ${args.turnId}, "segments": [{ "emotion": "happy", "text": "First sentence." }, ...] }. Each sentence is an element of its own. Choose the emotion that fits each sentence from: ${EMOTIONS.join(", ")}. Write it as it would be spoken: no emoji, emoticons, URLs or text in brackets.
-2. If the user said something worth keeping (their name, what they like, their plans, a change in how they feel), call the remember action with { "text": "..." }, in ${languageName}. Otherwise do nothing.
+1. Write a reply of one to three sentences as ${c.name}, in ${languageName}, and call this space's saveReply action with { "turnId": ${args.turnId}, "segments": [{ "emotion": "happy", "text": "First sentence." }, ...] }. Each sentence is an element of its own. Choose the emotion that fits each sentence from: ${EMOTIONS.join(", ")}. Write it as it would be spoken: no emoji, emoticons, URLs or text in brackets, and numbers, units and abbreviations as words.${hasVoice ? aloud : ""}
+${hasVoice ? 3 : 2}. If the user said something worth keeping (their name, what they like, their plans, a change in how they feel), call the remember action with { "text": "..." }, in ${languageName}. Otherwise do nothing.
 
 If the user asks for research or a task, do not take it on here. Tell them in the reply to ask in Muse's chat.`;
 }

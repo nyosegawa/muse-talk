@@ -1,31 +1,33 @@
 // The voice of one reply, sentence by sentence.
 //
-// The agent makes each sentence's voice with irodori-cpu and leaves it as
+// The agent makes each sentence's voice in its VM and leaves it as
 // shared/voice/turn-<id>-<n>.wav; readVoice gives it once it is there. When a
 // sentence's voice is late, or the voice server is starting or has failed,
 // chibi-tts reads that sentence and the rest of the reply, so that one reply
-// never goes back and forth between two voices.
+// never goes back and forth between two voices. chibi-tts reads Japanese only:
+// in another language such a sentence is shown without a voice.
 import { api } from "../api";
-import { voiceFileName, type Segment } from "../../../server/src/talk";
+import { engine, language, voiceFileName, type Segment } from "../../../server/src/talk";
 import { decodePcm, decodeWav } from "./audio";
 
-export type VoiceSource = "irodori" | "chibi" | "text";
+export type VoiceSource = "irodori" | "koneko" | "chibi" | "text";
 /** A sentence ready to be said; without a buffer it is only shown. */
 export type Voice = { buffer: AudioBuffer | null; source: VoiceSource };
 
 const POLL_MS = 450;
+const HAS_SPARE = language === "ja";
 const SILENT: Voice = { buffer: null, source: "text" };
 
 export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Whether the voice server cannot speak soon, from speak-reply.py's status.json. */
+/** Whether not to wait for the voice server any more, from speak-reply.py's status.json. */
 function serverIsAway(status: string | null): boolean {
   if (!status) return false;
   try {
     const { state } = JSON.parse(status) as { state?: string };
-    return state === "starting" || state === "error";
+    return state === "error" || (state === "starting" && HAS_SPARE);
   } catch {
     return false;
   }
@@ -66,9 +68,9 @@ export function replyVoice(turnId: number, segments: Segment[], live: () => bool
     if (!segment) return SILENT;
     if (!spare) {
       const buffer = await agentVoice(voiceFileName(turnId, index), wait, live);
-      if (buffer) return { buffer, source: "irodori" };
-      spare = true;
+      if (buffer) return { buffer, source: engine };
+      spare = HAS_SPARE;
     }
-    return live() ? spareVoice(segment.text) : SILENT;
+    return spare && live() ? spareVoice(segment.text) : SILENT;
   };
 }
